@@ -94,8 +94,8 @@ function createSearchIndex(allBlogs) {
 }
 
 export const Blog = defineDocumentType(() => ({
-  name: 'Blog',
-  filePathPattern: 'blog/**/*.mdx',
+  name: 'Writings',
+  filePathPattern: 'writings/**/*.mdx',
   contentType: 'mdx',
   fields: {
     title: { type: 'string', required: true },
@@ -180,8 +180,8 @@ export default makeSource({
     ],
   },
   onSuccess: async (importData) => {
-    const { allBlogs } = await importData()
-    createTagCount(allBlogs)
-    createSearchIndex(allBlogs)
+    const { allWritings } = await importData()
+    createTagCount(allWritings)
+    createSearchIndex(allWritings)
   },
 })
