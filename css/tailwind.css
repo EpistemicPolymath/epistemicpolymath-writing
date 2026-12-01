@@ -139,7 +139,47 @@
       color: var(--color-gray-100);
     }
   }
+
+  /* KBar Customizations */
+  input[role="combobox"] {
+      font-family: var(--font-sans);
+      color: var(--color-gray-900);
+      background-color: transparent;
+    }
+
+    input[role="combobox"]:focus {
+      box-shadow: none;
+    }
+
+    input[role="combobox"]::placeholder {
+      color: var(--color-gray-600);
+    }
+
+     :where(.dark, .dark *) input[role="combobox"]:focus {
+      box-shadow: none;
+    }
+
+    :where(.dark, .dark *) input[role="combobox"] {
+      color: var(--color-gray-50);
+      border-color: var(--color-gray-50);
+      background-color: transparent;
+    }
+
+    :where(.dark, .dark *) input[role="combobox"]::placeholder {
+      color: var(--color-gray-300);
+    }
+
+    input[role="combobox"]:focus-visible {
+      outline: 2px solid var(--color-primary-600);
+      outline-offset: 2px;
+      border-radius: 0.25rem;
+    }
+
+    :where(.dark, .dark *) input[role="combobox"]:focus-visible {
+      outline-color: var(--color-primary-400);
+    }
 }
+
 
 .task-list-item::before {
   @apply hidden;
