@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'data/writings/**'
+      - 'scripts/send-newsletter.mjs'
   workflow_dispatch:
 
 permissions:
