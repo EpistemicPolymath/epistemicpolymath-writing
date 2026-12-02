@@ -96,7 +96,7 @@ export default function ListLayout({
                 type="text"
                 onChange={(e) => setSearchValue(e.target.value)}
                 placeholder="Search articles"
-                className="focus:border-secondary-600 focus:ring-secondary-600 block w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-gray-900 dark:border-primary-400 dark:bg-gray-800 dark:text-gray-100"
+                className="focus:border-secondary-600 focus:ring-secondary-600 dark:border-primary-400 block w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-gray-900 dark:bg-gray-800 dark:text-gray-100"
               />
             </label>
             <svg
@@ -136,7 +136,9 @@ export default function ListLayout({
                         </Link>
                       </h3>
                       <div className="flex flex-wrap">
-                        {tags?.map((tag) => <Tag key={tag} text={tag} />)}
+                        {tags?.map((tag) => (
+                          <Tag key={tag} text={tag} />
+                        ))}
                       </div>
                     </div>
                     <div className="prose max-w-none text-gray-600 dark:text-gray-400">

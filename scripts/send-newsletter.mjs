@@ -135,33 +135,32 @@ async function run() {
     entryBySlug.set(record.slug, { id, record })
   }
 
-  
   if (isSeedMode) {
     let seededCount = 0
     const now = new Date().toISOString()
 
     for (const post of writings) {
-    const { draft } = post.frontmatter
-    // Skip drafts completely
-    if (draft === true) continue
-    
-    // Skip if the post is already in the state
-    if (entryBySlug.has(post.slug)) continue
+      const { draft } = post.frontmatter
+      // Skip drafts completely
+      if (draft === true) continue
 
-    const id = crypto.randomUUID()
-    state.posts[id] = {
-      slug: post.slug,
-      sent: true,
-      seeded: true,
-      firstSentAt: now,
-      lastSentAt: now,
+      // Skip if the post is already in the state
+      if (entryBySlug.has(post.slug)) continue
+
+      const id = crypto.randomUUID()
+      state.posts[id] = {
+        slug: post.slug,
+        sent: true,
+        seeded: true,
+        firstSentAt: now,
+        lastSentAt: now,
+      }
+      seededCount++
     }
-    seededCount++
-  }
     saveState(state)
     console.log(`Seeding sent-writings.json with all writings... (${seededCount})`)
     return
- }
+  }
 
   let sentCount = 0
 
@@ -204,7 +203,7 @@ async function run() {
     }
 
     if (isResend) {
-        resetResendFlag(path.join(writingsDirectory, post.file))
+      resetResendFlag(path.join(writingsDirectory, post.file))
     }
 
     // Save after every successful send to avoid duplicates

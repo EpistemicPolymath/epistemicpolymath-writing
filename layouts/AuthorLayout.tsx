@@ -9,12 +9,13 @@ interface Props {
 }
 
 export default function AuthorLayout({ children, content }: Props) {
-  const { name, pronouns, avatar, occupation, company, email, twitter, bluesky, linkedin, github } = content
+  const { name, pronouns, avatar, occupation, company, email, twitter, bluesky, linkedin, github } =
+    content
 
   return (
     <>
       <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <div className="items-start space-y-2 xl:grid xl:grid-cols-3 xl:gap-x-8 xl:space-y-0">
+        <div className="items-start space-y-2 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
           <div className="flex flex-col items-center space-x-2 pt-8">
             {avatar && (
               <Image

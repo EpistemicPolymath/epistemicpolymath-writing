@@ -13,7 +13,9 @@ export default function Projects() {
             Projects
           </h1>
           <p className="text-lg leading-7 text-gray-600 dark:text-gray-400">
-            A collection of my personal and professional projects, showcasing my skills and interests in various domains. Each project reflects my dedication to learning, problem-solving, and creating meaningful solutions.
+            A collection of my personal and professional projects, showcasing my skills and
+            interests in various domains. Each project reflects my dedication to learning,
+            problem-solving, and creating meaningful solutions.
           </p>
         </div>
         <div className="container py-12">

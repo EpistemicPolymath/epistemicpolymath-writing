@@ -5,13 +5,16 @@ import React, { useRef, useState } from 'react'
 export interface NewsletterFormProps {
   title?: string
   apiUrl?: string
-} 
+}
 
-export default function NewsletterForm({ title = 'Subscribe to the newsletter', apiUrl = '/api/newsletter' }: NewsletterFormProps) {
+export default function NewsletterForm({
+  title = 'Subscribe to the newsletter',
+  apiUrl = '/api/newsletter',
+}: NewsletterFormProps) {
   const inputEl = useRef<HTMLInputElement>(null)
   const [error, setError] = useState(false)
   const [message, setMessage] = useState('')
-  const [subscribed, setSubscribed] = useState(false) 
+  const [subscribed, setSubscribed] = useState(false)
 
   const subscribe = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -26,9 +29,9 @@ export default function NewsletterForm({ title = 'Subscribe to the newsletter', 
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ email })
+      body: JSON.stringify({ email }),
     })
 
     const data = await response.json()
@@ -38,12 +41,11 @@ export default function NewsletterForm({ title = 'Subscribe to the newsletter', 
       return
     }
 
-    if(inputEl.current) {
+    if (inputEl.current) {
       inputEl.current.value = ''
-
-    } 
+    }
     setError(false)
-    setMessage('You\'re successfully subscribed! Thank you! 🎉')
+    setMessage("You're successfully subscribed! Thank you! 🎉")
     setSubscribed(true)
   }
 
@@ -63,15 +65,15 @@ export default function NewsletterForm({ title = 'Subscribe to the newsletter', 
               disabled={subscribed}
               ref={inputEl}
               placeholder={subscribed ? "You're subscribed! 🎉" : 'Enter your email'}
-              className="w-72 rounded-md border border-gray-300 px-4 py-2 text-gray-900 focus:border-transparent focus:outline-2 focus:outline-offset-2 focus:outline-secondary-800 disabled:opacity-60 dark:border-gray-600 dark:bg-black dark:text-gray-100 dark:focus:outline-primary-500"
+              className="focus:outline-secondary-800 dark:focus:outline-primary-500 w-72 rounded-md border border-gray-300 px-4 py-2 text-gray-900 focus:border-transparent focus:outline-2 focus:outline-offset-2 disabled:opacity-60 dark:border-gray-600 dark:bg-black dark:text-gray-100"
             />
           </label>
         </div>
         <div className="mt-2 flex w-full rounded-md shadow-sm sm:mt-0 sm:ml-3">
-        <button
+          <button
             type="submit"
             disabled={subscribed}
-            className={`w-full rounded-md bg-gray-900 px-4 py-2 font-medium text-gray-50 hover:bg-secondary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-800 dark:bg-primary-500 dark:text-gray-900 dark:hover:bg-white dark:focus-visible:outline-primary-500 sm:py-0 ${
+            className={`hover:bg-secondary-700 focus-visible:outline-secondary-800 dark:bg-primary-500 dark:focus-visible:outline-primary-500 w-full rounded-md bg-gray-900 px-4 py-2 font-medium text-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 sm:py-0 dark:text-gray-900 dark:hover:bg-white ${
               subscribed ? 'cursor-default opacity-80' : 'dark:hover:bg-primary-400'
             }`}
           >
