@@ -1,11 +1,11 @@
 {
   "katiequill": 12,
-  "article": 8,
-  "supplemental": 1,
-  "gaming": 5,
   "personal": 6,
-  "mental-health": 2,
   "literature": 4,
+  "article": 8,
+  "gaming": 5,
   "religion": 1,
+  "supplemental": 1,
+  "mental-health": 2,
   "poly": 2
 }
