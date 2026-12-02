@@ -1,0 +1,43 @@
+name: Send Newsletter
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/writings/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  send-newsletter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Run newsletter script
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: node scripts/send-newsletter.mjs
+
+      - name: Commit updated state if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/sent-writings.json data/writings/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update sent writings ledger [skip ci]"
+            git push
+          fi

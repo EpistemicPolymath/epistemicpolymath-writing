@@ -11,18 +11,32 @@
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
   /* Colors */
+  /* https://tailwindcss.com/docs/customizing-colors#using-custom-colors */
+  /* Accessibility and Tailwind CSS Colors: https://colour-a11y.vercel.app/ */
+  /* Accessible Colors: http://colorsafe.co/ */
   /* Copied from https://tailwindcss.com/docs/theme#default-theme-variable-reference */
-  --color-primary-50: oklch(0.971 0.014 343.198);
-  --color-primary-100: oklch(0.948 0.028 342.258);
-  --color-primary-200: oklch(0.899 0.061 343.231);
-  --color-primary-300: oklch(0.823 0.12 346.018);
-  --color-primary-400: oklch(0.718 0.202 349.761);
-  --color-primary-500: oklch(0.656 0.241 354.308);
-  --color-primary-600: oklch(0.592 0.249 0.584);
-  --color-primary-700: oklch(0.525 0.223 3.958);
-  --color-primary-800: oklch(0.459 0.187 3.815);
-  --color-primary-900: oklch(0.408 0.153 2.432);
-  --color-primary-950: oklch(0.284 0.109 3.907);
+  --color-primary-50: #E0F7FA;
+  --color-primary-100: #D1F8FF;
+  --color-primary-200: #C2FBFE;
+  --color-primary-300: #B3FCFD;
+  --color-primary-400: #A4FDFC;
+  --color-primary-500: #95FDFB;
+  --color-primary-600: #2a7ab0;
+  --color-primary-700: #77FDFB;
+  --color-primary-800: #68FDFB;
+  --color-primary-900: #77FFE9;
+  --color-primary-950: #000000;
+
+  --color-secondary-50: #34495e;
+  --color-secondary-100: #34415e;
+  --color-secondary-200: #2a7ab0;
+  --color-secondary-300: #007faa;
+  --color-secondary-400: #006f9a;
+  --color-secondary-500: #005f8a;
+  --color-secondary-600: #004f7a;
+  --color-secondary-700: #003f6a;
+  --color-secondary-800: #002f5a;
+  --color-secondary-900: #001f4a;
 
   --color-gray-50: oklch(0.985 0.002 247.839);
   --color-gray-100: oklch(0.967 0.003 264.542);
@@ -67,26 +81,33 @@
 
   a,
   button {
+    outline-color: var(--color-secondary-600);
+  }
+
+  :where(.dark, .dark *) :is(a, button) {
     outline-color: var(--color-primary-500);
   }
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid;
+    outline: 2px solid var(--color-accent-light, var(--color-secondary-600));
     border-radius: var(--radius-sm);
-    outline-color: var(--color-primary-500);
+  }
+
+  :where(.dark, .dark *) :is(a, button):focus-visible {
+    outline-color: var(--color-accent-dark, var(--color-primary-500));
   }
 }
 
 @layer utilities {
   .prose {
     & a {
-      color: var(--color-primary-500);
+      color: var(--color-secondary-500);
       &:hover {
-        color: var(--color-primary-600);
+        color: var(--color-secondary-800);
       }
       & code {
-        color: var(--color-primary-400);
+        color: var(--color-secondary-600);
       }
     }
     & :where(h1, h2) {
@@ -101,21 +122,64 @@
     }
   }
 
-  .prose-invert {
+  :where(.dark, .dark *) .prose {
     & a {
       color: var(--color-primary-500);
       &:hover {
-        color: var(--color-primary-400);
+        color: var(--color-gray-50);
       }
       & code {
         color: var(--color-primary-400);
       }
     }
+  }
+
+  .prose-invert {
     & :where(h1, h2, h3, h4, h5, h6) {
       color: var(--color-gray-100);
     }
   }
+
+  /* KBar Customizations */
+  input[role="combobox"] {
+      font-family: var(--font-sans);
+      color: var(--color-gray-900);
+      background-color: transparent;
+    }
+
+    input[role="combobox"]:focus {
+      box-shadow: none;
+    }
+
+    input[role="combobox"]::placeholder {
+      color: var(--color-gray-600);
+    }
+
+     :where(.dark, .dark *) input[role="combobox"]:focus {
+      box-shadow: none;
+    }
+
+    :where(.dark, .dark *) input[role="combobox"] {
+      color: var(--color-gray-50);
+      border-color: var(--color-gray-50);
+      background-color: transparent;
+    }
+
+    :where(.dark, .dark *) input[role="combobox"]::placeholder {
+      color: var(--color-gray-300);
+    }
+
+    input[role="combobox"]:focus-visible {
+      outline: 2px solid var(--color-primary-600);
+      outline-offset: 2px;
+      border-radius: 0.25rem;
+    }
+
+    :where(.dark, .dark *) input[role="combobox"]:focus-visible {
+      outline-color: var(--color-primary-400);
+    }
 }
+
 
 .task-list-item::before {
   @apply hidden;
