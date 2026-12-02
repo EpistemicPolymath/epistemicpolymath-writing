@@ -6,14 +6,14 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 
 // You might need to insert additional domains in script-src if you are using external services
 const ContentSecurityPolicy = `
-  default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app analytics.umami.is;
-  style-src 'self' 'unsafe-inline';
+  default-src 'self' https://disqus.com https://*.disquscdn.com;
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' *.googletagmanager.com *.google-analytics.com giscus.app disqus.com https://epistemicpolymath.disqus.com https://*.disquscdn.com *.google.com www.youtube.com www.youtube-nocookie.com youtu.be analytics.umami.is;
+  style-src 'self' 'unsafe-inline' https://*.disquscdn.com;
   img-src * blob: data:;
   media-src *.s3.amazonaws.com;
   connect-src *;
-  font-src 'self';
-  frame-src giscus.app
+  font-src 'self' https://*.disquscdn.com;
+  frame-src giscus.app disqus.com https://disqus.com https://epistemicpolymath.disqus.com www.youtube.com www.youtube-nocookie.com youtu.be *.google.com;
 `
 
 const securityHeaders = [
