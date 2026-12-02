@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@plugin "@tailwindcss/forms";
+@plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 @source '../node_modules/pliny';
 @custom-variant dark (&:where(.dark, .dark *));
@@ -7,7 +7,8 @@
 /* Core theme configuration */
 @theme {
   /* Font families */
-  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+  --font-sans:
+    var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
   /* Colors */
@@ -15,16 +16,16 @@
   /* Accessibility and Tailwind CSS Colors: https://colour-a11y.vercel.app/ */
   /* Accessible Colors: http://colorsafe.co/ */
   /* Copied from https://tailwindcss.com/docs/theme#default-theme-variable-reference */
-  --color-primary-50: #E0F7FA;
-  --color-primary-100: #D1F8FF;
-  --color-primary-200: #C2FBFE;
-  --color-primary-300: #B3FCFD;
-  --color-primary-400: #A4FDFC;
-  --color-primary-500: #95FDFB;
+  --color-primary-50: #e0f7fa;
+  --color-primary-100: #d1f8ff;
+  --color-primary-200: #c2fbfe;
+  --color-primary-300: #b3fcfd;
+  --color-primary-400: #a4fdfc;
+  --color-primary-500: #95fdfb;
   --color-primary-600: #2a7ab0;
-  --color-primary-700: #77FDFB;
-  --color-primary-800: #68FDFB;
-  --color-primary-900: #77FFE9;
+  --color-primary-700: #77fdfb;
+  --color-primary-800: #68fdfb;
+  --color-primary-900: #77ffe9;
   --color-primary-950: #000000;
 
   --color-secondary-50: #34495e;
@@ -141,45 +142,44 @@
   }
 
   /* KBar Customizations */
-  input[role="combobox"] {
-      font-family: var(--font-sans);
-      color: var(--color-gray-900);
-      background-color: transparent;
-    }
+  input[role='combobox'] {
+    font-family: var(--font-sans);
+    color: var(--color-gray-900);
+    background-color: transparent;
+  }
 
-    input[role="combobox"]:focus {
-      box-shadow: none;
-    }
+  input[role='combobox']:focus {
+    box-shadow: none;
+  }
 
-    input[role="combobox"]::placeholder {
-      color: var(--color-gray-600);
-    }
+  input[role='combobox']::placeholder {
+    color: var(--color-gray-600);
+  }
 
-     :where(.dark, .dark *) input[role="combobox"]:focus {
-      box-shadow: none;
-    }
+  :where(.dark, .dark *) input[role='combobox']:focus {
+    box-shadow: none;
+  }
 
-    :where(.dark, .dark *) input[role="combobox"] {
-      color: var(--color-gray-50);
-      border-color: var(--color-gray-50);
-      background-color: transparent;
-    }
+  :where(.dark, .dark *) input[role='combobox'] {
+    color: var(--color-gray-50);
+    border-color: var(--color-gray-50);
+    background-color: transparent;
+  }
 
-    :where(.dark, .dark *) input[role="combobox"]::placeholder {
-      color: var(--color-gray-300);
-    }
+  :where(.dark, .dark *) input[role='combobox']::placeholder {
+    color: var(--color-gray-300);
+  }
 
-    input[role="combobox"]:focus-visible {
-      outline: 2px solid var(--color-primary-600);
-      outline-offset: 2px;
-      border-radius: 0.25rem;
-    }
+  input[role='combobox']:focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
 
-    :where(.dark, .dark *) input[role="combobox"]:focus-visible {
-      outline-color: var(--color-primary-400);
-    }
+  :where(.dark, .dark *) input[role='combobox']:focus-visible {
+    outline-color: var(--color-primary-400);
+  }
 }
-
 
 .task-list-item::before {
   @apply hidden;

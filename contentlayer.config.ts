@@ -109,7 +109,7 @@ export const Blog = defineDocumentType(() => ({
     layout: { type: 'string' },
     bibliography: { type: 'string' },
     canonicalUrl: { type: 'string' },
-    resend: { type: 'boolean' }, 
+    resend: { type: 'boolean' },
   },
   computedFields: {
     ...computedFields,

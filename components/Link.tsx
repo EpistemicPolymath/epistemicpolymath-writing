@@ -8,15 +8,33 @@ const CustomLink = ({ href, ...rest }: LinkProps & AnchorHTMLAttributes<HTMLAnch
   const isAnchorLink = href && href.startsWith('#')
 
   if (isInternalLink) {
-    return <Link className="break-words text-primary-950 hover:text-secondary-600 dark:text-primary-500 dark:hover:text-gray-50" href={href} {...rest} />
+    return (
+      <Link
+        className="text-primary-950 hover:text-secondary-600 dark:text-primary-500 break-words dark:hover:text-gray-50"
+        href={href}
+        {...rest}
+      />
+    )
   }
 
   if (isAnchorLink) {
-    return <a className="break-words  text-primary-950 hover:text-secondary-600 dark:text-primary-500 dark:hover:text-gray-50" href={href} {...rest} />
+    return (
+      <a
+        className="text-primary-950 hover:text-secondary-600 dark:text-primary-500 break-words dark:hover:text-gray-50"
+        href={href}
+        {...rest}
+      />
+    )
   }
 
   return (
-    <a className="break-words  text-primary-950 hover:text-secondary-600 dark:text-primary-500 dark:hover:text-gray-50" target="_blank" rel="noopener noreferrer" href={href} {...rest} />
+    <a
+      className="text-primary-950 hover:text-secondary-600 dark:text-primary-500 break-words dark:hover:text-gray-50"
+      target="_blank"
+      rel="noopener noreferrer"
+      href={href}
+      {...rest}
+    />
   )
 }
 

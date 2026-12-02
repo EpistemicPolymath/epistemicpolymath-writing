@@ -56,7 +56,7 @@ export default function Home({ posts }) {
                       <div className="text-base leading-6 font-medium">
                         <Link
                           href={`/writings/${slug}`}
-                          className="text-gray-900 hover:text-primary-600 dark:text-primary-500 dark:hover:text-gray-50"
+                          className="hover:text-primary-600 dark:text-primary-500 text-gray-900 dark:hover:text-gray-50"
                           aria-label={`Read more: "${title}"`}
                         >
                           Read more &rarr;
@@ -74,7 +74,7 @@ export default function Home({ posts }) {
         <div className="flex justify-end text-base leading-6 font-medium">
           <Link
             href="/writings"
-            className="text-gray-900 hover:text-primary-600 dark:text-primary-500 dark:hover:text-gray-50"
+            className="hover:text-primary-600 dark:text-primary-500 text-gray-900 dark:hover:text-gray-50"
             aria-label="All posts"
           >
             All Posts &rarr;

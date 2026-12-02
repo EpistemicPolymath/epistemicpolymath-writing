@@ -20,7 +20,7 @@ const Header = () => {
             <Logo />
           </div>
           {typeof siteMetadata.headerTitle === 'string' ? (
-            <div className="hidden h-6 text-2xl font-semibold sm:block text-gray-900 hover:text-secondary-600 dark:text-gray-100 dark:hover:text-primary-500">
+            <div className="hover:text-secondary-600 dark:hover:text-primary-500 hidden h-6 text-2xl font-semibold text-gray-900 sm:block dark:text-gray-100">
               {siteMetadata.headerTitle}
             </div>
           ) : (

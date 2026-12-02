@@ -42,7 +42,7 @@ const Card = ({ title, description, imgSrc, href }) => (
         {href && (
           <Link
             href={href}
-            className="text-gray-600 hover:text-primary-600 dark:text-primary-400 dark:hover:text-gray-50 text-base leading-6 font-medium"
+            className="hover:text-primary-600 dark:text-primary-400 text-base leading-6 font-medium text-gray-600 dark:hover:text-gray-50"
             aria-label={`Link to ${title}`}
           >
             Learn more &rarr;

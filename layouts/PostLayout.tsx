@@ -79,7 +79,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                           {author.twitter && (
                             <Link
                               href={author.twitter}
-                              className="text-gray-900 hover:text-primary-600 dark:text-primary-500 dark:hover:text-gray-50"
+                              className="hover:text-primary-600 dark:text-primary-500 text-gray-900 dark:hover:text-gray-50"
                             >
                               {author.twitter
                                 .replace('https://twitter.com/', '@')
@@ -132,7 +132,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                         <h2 className="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">
                           Previous Article
                         </h2>
-                        <div className="text-gray-900 hover:text-primary-600 dark:text-primary-500 dark:hover:text-gray-50">
+                        <div className="hover:text-primary-600 dark:text-primary-500 text-gray-900 dark:hover:text-gray-50">
                           <Link href={`/${prev.path}`}>{prev.title}</Link>
                         </div>
                       </div>
@@ -142,7 +142,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                         <h2 className="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">
                           Next Article
                         </h2>
-                        <div className="text-gray-900 hover:text-primary-600 dark:text-primary-500 dark:hover:text-gray-50">
+                        <div className="hover:text-primary-600 dark:text-primary-500 text-gray-900 dark:hover:text-gray-50">
                           <Link href={`/${next.path}`}>{next.title}</Link>
                         </div>
                       </div>
@@ -153,7 +153,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
               <div className="pt-4 xl:pt-8">
                 <Link
                   href={`/${basePath}`}
-                  className="text-gray-900 hover:text-primary-600 dark:text-primary-500 dark:hover:text-gray-50"
+                  className="hover:text-primary-600 dark:text-primary-500 text-gray-900 dark:hover:text-gray-50"
                   aria-label="Back to the writings"
                 >
                   &larr; Back to the writings
